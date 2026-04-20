@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/design-system/2.22.3/styles/salesforce-lightning-design-system.min.css">
+    <style>
+        body {
+            background-color: #f3f2f2;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="slds-card">
+            <div class="slds-card__header slds-grid">
+                <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                    <div class="slds-media__body">
+                        <h2 class="slds-card__header-title">
+                            <span class="slds-text-heading_medium">Contact Us</span>
+                        </h2>
+                    </div>
+                </header>
+            </div>
+            <div class="slds-card__body slds-card__body_inner">
+                <form onsubmit="handleSubmit(event)">
+                    <div class="slds-form-element slds-m-bottom_medium">
+                        <label class="slds-form-element__label" for="name">
+                            <abbr class="slds-required" title="required">* </abbr>Name
+                        </label>
+                        <div class="slds-form-element__control">
+                            <input type="text" id="name" class="slds-input" required />
+                        </div>
+                    </div>
+
+                    <div class="slds-form-element slds-m-bottom_medium">
+                        <label class="slds-form-element__label" for="email">
+                            <abbr class="slds-required" title="required">* </abbr>Email
+                        </label>
+                        <div class="slds-form-element__control">
+                            <input type="email" id="email" class="slds-input" required />
+                        </div>
+                    </div>
+
+                    <div class="slds-form-element slds-m-bottom_medium">
+                        <label class="slds-form-element__label" for="phone">Phone</label>
+                        <div class="slds-form-element__control">
+                            <input type="tel" id="phone" class="slds-input" />
+                        </div>
+                    </div>
+
+                    <div class="slds-form-element slds-m-bottom_medium">
+                        <label class="slds-form-element__label" for="message">
+                            <abbr class="slds-required" title="required">* </abbr>Message
+                        </label>
+                        <div class="slds-form-element__control">
+                            <textarea id="message" class="slds-textarea" rows="5" required></textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="slds-button slds-button_brand">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function handleSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+
+            alert(`Thank you, ${name}! Your message has been received.\n\nWe'll contact you at ${email} soon.`);
+
+            // Reset form
+            event.target.reset();
+        }
+    </script>
+</body>
+</html>
